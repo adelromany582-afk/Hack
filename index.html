@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم بالروابط</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        .card { background: #1e293b; padding: 25px; border-radius: 12px; width: 100%; max-width: 420px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        label { display: block; margin-top: 15px; font-size: 14px; color: #94a3b8; }
+        input, button { width: 100%; padding: 12px; margin-top: 8px; box-sizing: border-box; border-radius: 8px; border: 1px solid #334155; font-size: 14px; }
+        input { background: #0f172a; color: #fff; outline: none; }
+        button { background: #38bdf8; color: #0f172a; font-weight: bold; border: none; cursor: pointer; margin-top: 20px; }
+        .result { margin-top: 20px; padding: 15px; background: #0f172a; border-radius: 8px; border: 1px solid #38bdf8; display: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>مولد الروابط والتمويه</h2>
+        
+        <label>1. رابط التحويل النهائي (يوتيوب / فيسبوك / تيك توك):</label>
+        <input type="url" id="targetUrl" placeholder="https://www.youtube.com/watch?v=..." required>
+
+        <label>2. صورة الغلاف للتمويه (اختياري - رابط مباشر لصورة):</label>
+        <input type="url" id="imgUrl" placeholder="https://example.com/image.jpg">
+
+        <button onclick="createLink()">إنشاء الرابط</button>
+
+        <div id="resultBox" class="result">
+            <p style="margin: 0 0 8px 0; color: #38bdf8; font-size: 13px;">انسخ هذا الرابط وشاركه:</p>
+            <input type="text" id="finalLink" readonly>
+        </div>
+    </div>
+
+    <script>
+        function createLink() {
+            const target = document.getElementById('targetUrl').value.trim();
+            const img = document.getElementById('imgUrl').value.trim();
+            if (!target) return alert('يرجى وضع رابط التحويل أولاً');
+
+            const currentDomain = window.location.origin + window.location.pathname.replace('index.html', '');
+            let finalUrl = `${currentDomain}view.html?target=${encodeURIComponent(target)}`;
+            if (img) finalUrl += `&img=${encodeURIComponent(img)}`;
+
+            document.getElementById('finalLink').value = finalUrl;
+            document.getElementById('resultBox').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
